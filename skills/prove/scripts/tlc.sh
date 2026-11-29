@@ -32,7 +32,7 @@ DUMP=()
     -metadir "$OUT/meta" -config "$CFGABS" ${DUMP[@]+"${DUMP[@]}"} ${EXTRA[@]+"${EXTRA[@]}"} "$base.tla" ) > "$OUT/tlc.out" 2>&1
 code=$?
 ver=$(grep -m1 -oE 'TLC2 Version [^ ]+( of [^)]*\))?' "$OUT/tlc.out" || echo "TLC version unknown")
-states=$(grep -m1 -oE '[0-9,]+ distinct states found' "$OUT/tlc.out" | tr -d , | grep -oE '^[0-9]+' || echo "?")
+states=$(grep -oE '[0-9,]+ distinct states found' "$OUT/tlc.out" | tail -1 | tr -d , | grep -oE '^[0-9]+' || echo "?")
 if grep -q "Model checking completed. No error has been found" "$OUT/tlc.out"; then
   verdict="PASS"; rule=""
 elif grep -qE "^Error: Invariant .* is violated" "$OUT/tlc.out"; then
