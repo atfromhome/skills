@@ -29,7 +29,7 @@ CFGABS="$(cd "$(dirname "$CFG")" && pwd)/$(basename "$CFG")"
 DUMP=()
 [ "$DOT" = 1 ] && DUMP=(-dump "dot,actionlabels" "$OUT/states")
 ( cd "$dir" && "$JAVA" -XX:+UseParallelGC -cp "$JAR" tlc2.TLC -workers "$WORKERS" -cleanup \
-    -metadir "$OUT/meta" -config "$CFGABS" "${DUMP[@]}" "${EXTRA[@]}" "$base.tla" ) > "$OUT/tlc.out" 2>&1
+    -metadir "$OUT/meta" -config "$CFGABS" ${DUMP[@]+"${DUMP[@]}"} ${EXTRA[@]+"${EXTRA[@]}"} "$base.tla" ) > "$OUT/tlc.out" 2>&1
 code=$?
 ver=$(grep -m1 -oE 'TLC2 Version [^ ]+( of [^)]*\))?' "$OUT/tlc.out" || echo "TLC version unknown")
 states=$(grep -m1 -oE '[0-9,]+ distinct states found' "$OUT/tlc.out" | tr -d , | grep -oE '^[0-9]+' || echo "?")
